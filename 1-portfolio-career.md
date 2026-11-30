@@ -11,6 +11,8 @@
 - **Changed:** built and hosted the portfolio foundation at [mcbridgeee.github.io/is373-portfolio](https://mcbridgeee.github.io/is373-portfolio/) ([repository](https://github.com/mcbridgeee/is373-portfolio)). It has my introduction and direction (UX research for AI products), navigation, Throughline and the group project labeled "in progress," my four existing research projects linking to their full case studies, and my résumé, LinkedIn, GitHub and email. I kept Layout B and hosted it as a static page on GitHub Pages instead of my DigitalOcean server; the reasons are under [hosting and style decisions](#hosting-and-style-decisions).
 - **Career finding that shaped the site:** the two AI-focused postings, the Google FDE internship (P1) and the ServiceNow UX research internship (P2), both ask for checking AI output against its source data. Because that is the skill I most want a hiring manager to see, the intro names UX research for AI products as my direction and Throughline, an AI app I'm evaluating against its own sources, is the first featured project.
 - **Checked:** HTML validates and every local link, image and anchor exists (observed locally and in CI on [PR #2](https://github.com/mcbridgeee/is373-portfolio/pull/2)). At 375 px wide there is no sideways scrolling, Tab reaches every link in order with a visible focus outline, and text contrast is at least 8:1 (observed locally, Nov 23). The live page loads with its résumé, images and every link responding (observed hosted, Nov 23). Peer checks are still planned.
+- **Changed (Nov 29):** added two lines to the live page ([PR #8](https://github.com/mcbridgeee/is373-portfolio/pull/8), closes [#7](https://github.com/mcbridgeee/is373-portfolio/issues/7)). Under the Throughline card, one line explains that I lead with it because both AI-focused internships I studied ask for checking AI output against its source data, and it links to my [posting records](#employer-posting-records). Under the group project, a line names my part so far and links to the team's [contributions record](https://github.com/mcbridgeee/is373-group-course-reference/blob/main/docs/contributions.md#bridget-mctiernan).
+- **Checked (Nov 29):** the HTML validator and link check passed locally and in CI on PR #8. On the live page both new lines show, the résumé returns 200 and the outside links load, there's no sideways scrolling at 375 px, and Tab reaches every link in order with a visible focus outline, starting at "skip to content" (observed hosted).
 - **Next (Checked Release, Dec 3):** write the Throughline case study with its evaluation result, write the group case study naming my contribution, add a one-line finding under each research project, give Throughline a demo that doesn't need a sign-in, and update my résumé. The peer test and retest follow at Improve (Dec 10).
 
 ### Plan (Nov 16)
@@ -161,11 +163,18 @@ Same content, two treatments. Wireframes only; I do not build two sites.
 | Peer can name my target role from the homepage without help | Says "UX research on AI products" within about 30 seconds | planned (Dec 10) |
 | Peer can find evidence of one skill | Opens a case study that shows a research method and its result | planned (Dec 10) |
 | Peer can open a featured project | Reaches the RAG case study from the homepage in one or two clicks | planned (Dec 10) |
-| Keyboard navigation reaches every link | Tab reaches every link and button in order, with a visible focus outline | observed locally, Nov 23 |
-| Readable at phone width | No sideways scrolling and readable text at 375 px wide | observed locally, Nov 23 |
+| Keyboard navigation reaches every link | Tab reaches every link and button in order, with a visible focus outline | observed locally, Nov 23; observed hosted, Nov 29 |
+| Readable at phone width | No sideways scrolling and readable text at 375 px wide | observed locally, Nov 23; observed hosted, Nov 29 |
 | Text contrast | At least 4.5:1 for all text | observed locally, Nov 23 (lowest 8:1) |
-| HTML and links | Valid HTML; every local link, image and anchor exists | observed in CI, Nov 23 |
-| Live site and links load | Page, résumé, images and outside links respond | observed hosted, Nov 23 |
+| HTML and links | Valid HTML; every local link, image and anchor exists | observed in CI, Nov 23 and Nov 29 |
+| Live site and links load | Page, résumé, images and outside links respond | observed hosted, Nov 23 and Nov 29 |
+
+### Check and measurement plan
+
+- **Phone:** before Checked Release, open the live site on my phone and in Chrome DevTools at 375 px, and confirm there's no sideways scrolling and every link is easy to tap (375 px observed locally Nov 23 and hosted Nov 29; real phone planned).
+- **Keyboard:** Tab through the whole page and confirm every link is reached in order with a visible focus outline (observed hosted, Nov 29); a peer repeats this at Improve (planned).
+- **Private data:** the site has no forms, accounts, cookies or analytics, so it collects nothing from visitors. It shows only contact details I already share publicly, and the Fiserv case study includes only what I'm allowed to share (built).
+- **One measure:** the Lighthouse accessibility score for the mobile view of the live page, run in Chrome DevTools at Checked Release and again after the peer test at Improve, so I can see whether my changes kept it high (planned).
 
 ## Help received
 

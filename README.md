@@ -23,7 +23,9 @@ IS373-001, Fall 2026. This is my evolving individual record for the two individu
 | Two layouts and decision | [Layouts](1-portfolio-career.md#two-lightweight-layouts) | done: Layout B (provisional) |
 | Hosted portfolio foundation | [Live site](https://mcbridgeee.github.io/is373-portfolio/) · [repository](https://github.com/mcbridgeee/is373-portfolio) | observed hosted, Nov 23 |
 | Hosting and style decisions | [Decisions](1-portfolio-career.md#hosting-and-style-decisions) | done |
-| Site checks | [Checks](1-portfolio-career.md#checks) | keyboard, phone width, contrast observed locally; links observed in CI and hosted; peer checks planned |
+| Employer finding behind a design choice | [Build](1-portfolio-career.md#build-nov-23) · [live line](https://mcbridgeee.github.io/is373-portfolio/) | observed hosted, Nov 29 |
+| Site checks | [Checks](1-portfolio-career.md#checks) | keyboard and phone width observed hosted Nov 29; contrast observed locally; links observed in CI and hosted; peer checks planned |
+| Check and measurement plan | [Plan](1-portfolio-career.md#check-and-measurement-plan) | planned (Lighthouse accessibility score) |
 
 ### 2. RAG app + technical research
 
@@ -35,10 +37,14 @@ IS373-001, Fall 2026. This is my evolving individual record for the two individu
 | Chosen architecture | [Decision](2-rag-technical.md#architecture-decision) | done |
 | Permitted source manifest | [Manifest](2-rag-technical.md#source-manifest) · [transcripts](corpus/) | done; transcripts written |
 | Sample representation and trace | [Trace](2-rag-technical.md#one-source-traced-end-to-end) | done (planned checks not run) |
-| Five evaluation questions | [Questions](2-rag-technical.md#evaluation-questions) | done; retrieval [observed hosted](2-rag-technical.md#first-retrieval-run-observed-hosted-nov-16), answers planned |
-| Stories and checks | [Stories](2-rag-technical.md#stories-and-checks) | done; stories 4 and 5 observed in CI, others planned |
+| Five evaluation questions | [Questions](2-rag-technical.md#evaluation-questions) | done; retrieval [observed hosted](2-rag-technical.md#first-retrieval-run-observed-hosted-nov-16); Q5 answer observed hosted Nov 29; full answer run planned |
+| Stories and checks | [Stories](2-rag-technical.md#stories-and-checks) | stories 1 to 3 observed hosted; 4 and 5 observed in CI |
 | Hosting, cost and resource limits | [Hosting](2-rag-technical.md#hosting-cost-and-limits) | done; memory checked and server resized |
-| Early hosted app (optional at Plan) | [rag.bmctiernan.com](https://rag.bmctiernan.com) · [repository](https://github.com/mcbridgeee/is373-rag-app) | observed hosted; answer generation not yet running |
+| Hosted app | [rag.bmctiernan.com](https://rag.bmctiernan.com) · [repository](https://github.com/mcbridgeee/is373-rag-app) · [SPEC.md](https://github.com/mcbridgeee/is373-rag-app/blob/main/SPEC.md) | observed hosted, with generated answers |
+| One question traced from source to answer | [Trace](2-rag-technical.md#one-question-traced-from-source-to-answer) | observed hosted, Nov 29 (chunk rebuilt locally) |
+| Unanswerable question | [Evidence](2-rag-technical.md#a-question-the-transcripts-cant-answer) | observed hosted, Nov 29 |
+| LangChain decision | [Decision](2-rag-technical.md#architecture-decision) | decided by reasoning; comparison run planned |
+| Check and measurement plan | [Plan](2-rag-technical.md#check-and-measurement-plan) | planned (claim-support share) |
 
 ## Decision trail
 
@@ -52,12 +58,14 @@ Full feedback lives in this repository's [issues](https://github.com/mcbridgeee/
 | --- | --- | --- | --- | --- | --- |
 | Nov 17 | Dhruvi ([#1](https://github.com/mcbridgeee/is373-individual-planning/issues/1)) | Reviewed the portfolio plan and the featured RAG case study | The evidence map connects the UX research postings to work I can show, and the RAG evaluation is concrete evidence of assessing an AI product. Suggested one sentence under the featured RAG project's title saying what I evaluated, so a hiring manager sees its relevance before opening the case study | Accepted. Added the line to the outline as a placeholder, to be written only after the checks run so it doesn't claim a test I haven't done. Extended it to every featured case study | [Outline](1-portfolio-career.md#portfolio-page-outline) |
 | Nov 17 | Ann ([#2](https://github.com/mcbridgeee/is373-individual-planning/issues/2)) | Traced the "trouble sleeping" example from source to answer, then compared the top-5 retrieval setting with the evaluation questions | Planted facts and expected sessions written in advance make the checks easy to follow. Asked whether top 5 chunks can even cover Q1 (4 sessions), Q4 (5) and Q3 (up to 6), and how I'll tell a retrieval failure from a limit failure; suggested testing a larger top-k | Accepted. My first hosted run already showed Q4 failing in every mode, so at Build I'll compare top 5 with top 10, score partial recall, and count sessions ranked 6th to 10th as limit misses and anything lower as retrieval misses | [Next step](2-rag-technical.md#changed--checked--next) · [first run](2-rag-technical.md#first-retrieval-run-observed-hosted-nov-16) |
+| Nov 17 | Dhruvi ([rag-app #1](https://github.com/mcbridgeee/is373-rag-app/issues/1)) | Read the RAG app's README and retrieval plan | Suggested a test case for questions the transcripts don't answer, so the app says when there isn't enough information instead of guessing | Accepted. Q5 ("What is the client's diagnosis?") is that test; on Nov 29 the hosted app answered "The transcripts don't mention this" without suggesting a diagnosis | [Q5 evidence](2-rag-technical.md#a-question-the-transcripts-cant-answer) |
+| Nov 29 | Ann ([rag-app #21](https://github.com/mcbridgeee/is373-rag-app/issues/21)) | Asked two questions on the hosted app and traced each cited passage to its source | The medication answer matched S03-C005 exactly. The sleep answer attached the "3 a.m." detail to session 1 (S01-C022) when it comes from session 2, and the app showed no warning because the citation was a real retrieved passage | Accepted. I'll count how often this happens in the Q1 to Q6 run (Checked Release), then change the answer step and retest Ann's sleep question at Improve | [Trace](2-rag-technical.md#build-evidence-observed-hosted-nov-29) · change and retest: in progress |
 
 ## Review history
 
 | Stage | Due (Eastern) | Submitted |
 | --- | --- | --- |
 | Plan | Nov 17, 1 p.m. | |
-| Build | Nov 24, 1 p.m. | |
+| Build | Dec 1, 1 p.m. (extended from Nov 24) | |
 | Checked Release | Dec 3, 1 p.m. | |
 | Improve | Dec 10, 11:59 p.m. | |
