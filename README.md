@@ -23,7 +23,8 @@ IS373-001, Fall 2026. This is my evolving individual record for the two individu
 | Two layouts and decision | [Layouts](1-portfolio-career.md#two-lightweight-layouts) | done: Layout B (provisional) |
 | Hosted portfolio foundation | [Live site](https://mcbridgeee.github.io/is373-portfolio/) · [repository](https://github.com/mcbridgeee/is373-portfolio) | observed hosted, Nov 23 |
 | Hosting and style decisions | [Decisions](1-portfolio-career.md#hosting-and-style-decisions) | done |
-| Site checks | [Checks](1-portfolio-career.md#checks) | keyboard, phone width, contrast observed locally; links observed in CI and hosted; peer checks planned |
+| Employer finding behind a design choice | [Build](1-portfolio-career.md#build-nov-23) · [live line](https://mcbridgeee.github.io/is373-portfolio/) | observed hosted, Nov 29 |
+| Site checks | [Checks](1-portfolio-career.md#checks) | keyboard and phone width observed hosted Nov 29; contrast observed locally; links observed in CI and hosted; peer checks planned |
 | Check and measurement plan | [Plan](1-portfolio-career.md#check-and-measurement-plan) | planned (Lighthouse accessibility score) |
 
 ### 2. RAG app + technical research
