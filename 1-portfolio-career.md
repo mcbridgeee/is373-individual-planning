@@ -167,6 +167,13 @@ Same content, two treatments. Wireframes only; I do not build two sites.
 | HTML and links | Valid HTML; every local link, image and anchor exists | observed in CI, Nov 23 |
 | Live site and links load | Page, résumé, images and outside links respond | observed hosted, Nov 23 |
 
+### Check and measurement plan
+
+- **Phone:** before Checked Release, open the live site on my phone and in Chrome DevTools at 375 px, and confirm there's no sideways scrolling and every link is easy to tap (375 px observed locally, Nov 23; real phone planned).
+- **Keyboard:** Tab through the whole page and confirm every link is reached in order with a visible focus outline (observed locally, Nov 23); a peer repeats this at Improve (planned).
+- **Private data:** the site has no forms, accounts, cookies or analytics, so it collects nothing from visitors. It shows only contact details I already share publicly, and the Fiserv case study includes only what I'm allowed to share (built).
+- **One measure:** the Lighthouse accessibility score for the mobile view of the live page, run in Chrome DevTools at Checked Release and again after the peer test at Improve, so I can see whether my changes kept it high (planned).
+
 ## Help received
 
 - AI: Claude helped me find and verify current postings, summarize their responsibilities, draft the comparison wording and draw the layout wireframes. I checked the postings myself and made the direction, reader and layout decisions.
