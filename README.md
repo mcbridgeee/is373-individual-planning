@@ -38,14 +38,14 @@ IS373-001, Fall 2026. This is my evolving individual record for the two individu
 | Chosen architecture | [Decision](2-rag-technical.md#architecture-decision) | done |
 | Permitted source manifest | [Manifest](2-rag-technical.md#source-manifest) · [transcripts](corpus/) | done; transcripts written |
 | Sample representation and trace | [Trace](2-rag-technical.md#one-source-traced-end-to-end) | done (planned checks not run) |
-| Five evaluation questions | [Questions](2-rag-technical.md#evaluation-questions) | done; retrieval [observed hosted](2-rag-technical.md#first-retrieval-run-observed-hosted-nov-16); Q5 answer observed hosted Nov 29; full answer run planned |
-| Stories and checks | [Stories](2-rag-technical.md#stories-and-checks) | stories 1 to 3 and 5 observed hosted; 4 observed in CI, hosted restart in progress |
+| Five evaluation questions | [Questions](2-rag-technical.md#evaluation-questions) | done; full answer run with claim check observed hosted Dec 3 ([results](https://github.com/mcbridgeee/is373-rag-app/tree/main/evaluation/2026-12-03)) |
+| Stories and checks | [Stories](2-rag-technical.md#stories-and-checks) | stories 1 to 5 observed hosted (restart and repeated import, Dec 3) |
 | Hosting, cost and resource limits | [Hosting](2-rag-technical.md#hosting-cost-and-limits) | done; memory checked and server resized |
 | Hosted app | [rag.bmctiernan.com](https://rag.bmctiernan.com) · [repository](https://github.com/mcbridgeee/is373-rag-app) · [SPEC.md](https://github.com/mcbridgeee/is373-rag-app/blob/main/SPEC.md) | observed hosted, with generated answers |
 | One question traced from source to answer | [Trace](2-rag-technical.md#one-question-traced-from-source-to-answer) | observed hosted, Nov 29 (chunk rebuilt locally) |
 | Unanswerable question | [Evidence](2-rag-technical.md#a-question-the-transcripts-cant-answer) | observed hosted, Nov 29 |
 | LangChain decision | [Decision](2-rag-technical.md#architecture-decision) | decided by reasoning; comparison run planned |
-| Checked Release checks | [Checked Release](2-rag-technical.md#checked-release-dec-1-to-3) | permissions observed hosted; restart and citation check observed in CI; hosted restart and Q1 to Q6 run in progress |
+| Checked Release checks | [Checked Release](2-rag-technical.md#checked-release-dec-1-to-3) | permissions, restart and Q1 to Q6 claim check observed hosted (Dec 1 and 3); citation check observed in CI |
 | Check and measurement plan | [Plan](2-rag-technical.md#check-and-measurement-plan) | planned (claim-support share) |
 
 ## Decision trail
