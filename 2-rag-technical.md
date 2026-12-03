@@ -8,6 +8,17 @@
 
 ## Changed / checked / next
 
+### Checked Release (Dec 1 to 3)
+
+- **Changed:** acting on Ann's review ([#21](https://github.com/mcbridgeee/is373-rag-app/issues/21)), I changed the answer step so that each sentence may only use what its own cited passages say, and the app now warns when a sentence names a session or a number that none of its cited passages contain ([PR #31](https://github.com/mcbridgeee/is373-rag-app/pull/31), closes [#13](https://github.com/mcbridgeee/is373-rag-app/issues/13)). Ann's sleep answer, which put "3 a.m." in session 1, would now show that warning. To make the hosted checks possible without logging in, `/health` now reports the number of sessions and stored chunks, what the last startup import did to each transcript, and the generation model, and the README lists the exact versions and how to repeat the restart check ([PR #30](https://github.com/mcbridgeee/is373-rag-app/pull/30), [versions](https://github.com/mcbridgeee/is373-rag-app#versions), [setup](https://github.com/mcbridgeee/is373-rag-app#deploy-on-the-droplet)). Since Build, retrieval also blends meaning and exact-word search and sends the top 8 passages to the model instead of 5 ([PR #24](https://github.com/mcbridgeee/is373-rag-app/pull/24)).
+- **Checked:**
+  - **Permissions (observed hosted, Dec 1):** while logged out, every private page (ask, sessions, a session transcript, memory, upload, admin) redirected to the login page, the ask, admin and account APIs returned 401, and signup returned 403 because public signup is closed. Only the landing page, the public sample answer and `/health` loaded.
+  - **Citation check (observed locally and in CI, Dec 1):** a test feeds Ann's exact answer text, with the real S01-C022, S02-C005 and S05-C002 passages, through the new check, and only the session 1 sentence is flagged. Supported sentences, including one that says "3" where the passage says "three," pass. All 105 tests passed in CI on PR #31.
+  - **Restart and repeated import (observed in CI, Dec 1):** a test starts the app twice on the same data folder; the second start imports nothing (all six sessions `unchanged`) and keeps the same chunk counts.
+  - **Supported and unsupported questions:** the medication question (traced to S03-C005) and the diagnosis question ("The transcripts don't mention this") were observed hosted on Nov 29; see [Build evidence](#build-evidence-observed-hosted-nov-29).
+  - **Still to run on the hosted app:** the restart check through `/health`, rerunning both questions and Ann's sleep question on the new version, and the Q1 to Q6 run at top 5 and top 10 with a by-hand claim check ([#10](https://github.com/mcbridgeee/is373-rag-app/issues/10), [#11](https://github.com/mcbridgeee/is373-rag-app/issues/11), [#12](https://github.com/mcbridgeee/is373-rag-app/issues/12)). These wait on deploying PRs #30 and #31 to the server (in progress).
+- **Next (Improve, Dec 10):** Ann repeats her sleep question on the hosted app to see whether the new warning appears or the answer no longer misplaces the detail, and a classmate asks one question the transcripts answer and one they don't.
+
 ### Build (Nov 29)
 
 - **Changed:** the app now answers from retrieved passages, cites the exact exchange behind each claim, and replies "The transcripts don't mention this" when nothing supports an answer. It also limits each client's transcripts to the therapists on that client's care team and lets a therapist upload a session. The decisions and evidence for each feature are in the app's [SPEC.md](https://github.com/mcbridgeee/is373-rag-app/blob/main/SPEC.md). I kept my own retrieve-then-answer code instead of switching to LangChain (see [architecture decision](#architecture-decision)).
@@ -106,7 +117,7 @@ transcript file (S0x, session #, date)
   → chunk: by speaker exchange (or fixed length, for the experiment)
   → embed (all-MiniLM-L6-v2) and store in Chroma
   → therapist logs in and asks a question
-  → retrieve top 5 chunks (optionally filtered by session range)
+  → retrieve the top 8 chunks by meaning and exact words (top 5 by meaning only at Build)
   → send retrieved passages to model (Groq, gpt-oss-20b)
   → answer + links to each session and passage used
   → if evidence is missing: "The transcripts don't mention this"
@@ -189,8 +200,8 @@ What this shows so far:
 | 1 | As a therapist, I want to ask about a client's history in my own words, so I don't have to reread every transcript | Q2 retrieves S02 and S05 even though "sleep" isn't in S02 | retrieval observed hosted, Nov 16; Ann's hosted sleep answer cited S02 and S05, Nov 29 |
 | 2 | As a therapist, I want every answer linked to the session it came from, so I can verify it | Every answer shows session IDs that open the cited passage | observed hosted, Nov 29; a cited passage does not always support its claim ([#21](https://github.com/mcbridgeee/is373-rag-app/issues/21)) |
 | 3 | As a therapist, I want an honest reply when the transcripts don't cover something, so I'm not misled about my client | Q5 returns "not stated in the transcripts" with no suggested diagnosis | observed hosted, Nov 29 |
-| 4 | As the account owner, I want re-uploading the same transcript to change nothing, so the record stays clean | Importing twice keeps the same chunk count and IDs | observed in CI (automated test; import is from a server folder, no upload page yet) |
-| 5 | As the account owner, I want only logged-in therapists to see transcripts, so a visitor can't read client records | A logged-out request to ask or upload is refused | observed in CI (automated test) |
+| 4 | As the account owner, I want re-uploading the same transcript to change nothing, so the record stays clean | Importing twice keeps the same chunk count and IDs | observed in CI, including a full app restart on the same data (Dec 1); hosted restart check in progress |
+| 5 | As the account owner, I want only logged-in therapists to see transcripts, so a visitor can't read client records | A logged-out request to ask or upload is refused | observed in CI; observed hosted, Dec 1 (every private page and API refused) |
 
 ## Hosting, cost and limits
 
@@ -199,7 +210,7 @@ What this shows so far:
 - **Database:** Chroma (vector) with data saved to a Docker volume so it survives restarts; SQLite FTS5 for the keyword baseline
 - **Embedding model:** Chroma's default all-MiniLM-L6-v2 (runs on the server, free, no API key)
 - **Generation model / provider:** Groq free tier (openai/gpt-oss-20b); Gemini free API as backup. Acceptable only because the data is fictional
-- **Cost cap and request limits:** free model tiers only; max 5 retrieved chunks and about 500 output tokens per answer; Traefik limits requests per IP address (10 per second, bursts of 30), not per account as I first planned; public signup is turned off
+- **Cost cap and request limits:** free model tiers only; max 8 retrieved chunks (5 until Dec 1) and about 500 output tokens per answer; Traefik limits requests per IP address (10 per second, bursts of 30), not per account as I first planned; public signup is turned off
 - **Where keys live:** server environment only, never in Git or front-end code
 - **Out of scope (documented, not built):** live transcription, real patient data, HIPAA compliance, automatic session-note generation
 
@@ -217,5 +228,6 @@ What this shows so far:
 ## Help received
 
 - AI: Claude helped me compare retrieval approaches, research tools and costs, structure this record and check my transcripts against the evaluation questions. Gemini rewrote my first transcript drafts into a timestamped transcript-export format from a prompt with rules I set (planted facts unchanged), and Claude checked each rewrite against those rules. Claude also wrote most of the app code, tests and deployment setup from this plan, built from my App Studio account system, and ran the first deploy and retrieval check with me. I chose the concept, reader, architecture, corpus content and evaluation questions, and I reviewed the results recorded here.
+- AI (Checked Release): Claude wrote the citation check and the `/health` counts from Ann's finding and the Checked Release list, ran the logged-out permission checks on the hosted app, and updated this record. I decided to act on Ann's finding now instead of waiting for Improve.
 - AI (Build): Claude helped me interpret Ann's review, trace her answer back to its source chunk and update this record. I asked the unanswerable question on the hosted app myself.
 - People: Ann traced my "trouble sleeping" example through the plan ([#2](https://github.com/mcbridgeee/is373-individual-planning/issues/2)) and then tested the hosted app, tracing two answers to their sources ([#21](https://github.com/mcbridgeee/is373-rag-app/issues/21)). Dhruvi suggested testing a question the transcripts can't answer ([rag-app #1](https://github.com/mcbridgeee/is373-rag-app/issues/1)).

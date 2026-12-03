@@ -21,10 +21,11 @@ IS373-001, Fall 2026. This is my evolving individual record for the two individu
 | Responsibility-to-evidence map | [Evidence map](1-portfolio-career.md#responsibility-to-evidence-map) | done |
 | Portfolio page outline | [Outline](1-portfolio-career.md#portfolio-page-outline) | done |
 | Two layouts and decision | [Layouts](1-portfolio-career.md#two-lightweight-layouts) | done: Layout B (provisional) |
+| Case studies (Throughline, team) | [Throughline](https://mcbridgeee.github.io/is373-portfolio/throughline.html) · [team](https://mcbridgeee.github.io/is373-portfolio/team-project.html) | observed hosted, Dec 1; team case study in progress until the Dec 11 team build |
 | Hosted portfolio foundation | [Live site](https://mcbridgeee.github.io/is373-portfolio/) · [repository](https://github.com/mcbridgeee/is373-portfolio) | observed hosted, Nov 23 |
 | Hosting and style decisions | [Decisions](1-portfolio-career.md#hosting-and-style-decisions) | done |
 | Employer finding behind a design choice | [Build](1-portfolio-career.md#build-nov-23) · [live line](https://mcbridgeee.github.io/is373-portfolio/) | observed hosted, Nov 29 |
-| Site checks | [Checks](1-portfolio-career.md#checks) | keyboard and phone width observed hosted Nov 29; contrast observed locally; links observed in CI and hosted; peer checks planned |
+| Site checks | [Checks](1-portfolio-career.md#checks) | keyboard, phone width and links observed hosted Dec 1 on all three pages; Lighthouse 100 observed locally; peer checks planned |
 | Check and measurement plan | [Plan](1-portfolio-career.md#check-and-measurement-plan) | planned (Lighthouse accessibility score) |
 
 ### 2. RAG app + technical research
@@ -38,12 +39,13 @@ IS373-001, Fall 2026. This is my evolving individual record for the two individu
 | Permitted source manifest | [Manifest](2-rag-technical.md#source-manifest) · [transcripts](corpus/) | done; transcripts written |
 | Sample representation and trace | [Trace](2-rag-technical.md#one-source-traced-end-to-end) | done (planned checks not run) |
 | Five evaluation questions | [Questions](2-rag-technical.md#evaluation-questions) | done; retrieval [observed hosted](2-rag-technical.md#first-retrieval-run-observed-hosted-nov-16); Q5 answer observed hosted Nov 29; full answer run planned |
-| Stories and checks | [Stories](2-rag-technical.md#stories-and-checks) | stories 1 to 3 observed hosted; 4 and 5 observed in CI |
+| Stories and checks | [Stories](2-rag-technical.md#stories-and-checks) | stories 1 to 3 and 5 observed hosted; 4 observed in CI, hosted restart in progress |
 | Hosting, cost and resource limits | [Hosting](2-rag-technical.md#hosting-cost-and-limits) | done; memory checked and server resized |
 | Hosted app | [rag.bmctiernan.com](https://rag.bmctiernan.com) · [repository](https://github.com/mcbridgeee/is373-rag-app) · [SPEC.md](https://github.com/mcbridgeee/is373-rag-app/blob/main/SPEC.md) | observed hosted, with generated answers |
 | One question traced from source to answer | [Trace](2-rag-technical.md#one-question-traced-from-source-to-answer) | observed hosted, Nov 29 (chunk rebuilt locally) |
 | Unanswerable question | [Evidence](2-rag-technical.md#a-question-the-transcripts-cant-answer) | observed hosted, Nov 29 |
 | LangChain decision | [Decision](2-rag-technical.md#architecture-decision) | decided by reasoning; comparison run planned |
+| Checked Release checks | [Checked Release](2-rag-technical.md#checked-release-dec-1-to-3) | permissions observed hosted; restart and citation check observed in CI; hosted restart and Q1 to Q6 run in progress |
 | Check and measurement plan | [Plan](2-rag-technical.md#check-and-measurement-plan) | planned (claim-support share) |
 
 ## Decision trail
@@ -66,6 +68,6 @@ Full feedback lives in this repository's [issues](https://github.com/mcbridgeee/
 | Stage | Due (Eastern) | Submitted |
 | --- | --- | --- |
 | Plan | Nov 17, 1 p.m. | |
-| Build | Dec 1, 1 p.m. (extended from Nov 24) | |
+| Build | Dec 1, 1 p.m. (extended from Nov 24) | Dec 1 |
 | Checked Release | Dec 3, 1 p.m. | |
 | Improve | Dec 10, 11:59 p.m. | |

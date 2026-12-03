@@ -6,6 +6,12 @@
 
 ## Changed / checked / next
 
+### Checked Release (Dec 1)
+
+- **Changed:** added a [Throughline case study](https://mcbridgeee.github.io/is373-portfolio/throughline.html) and a [team project case study](https://mcbridgeee.github.io/is373-portfolio/team-project.html) ([PR #10](https://github.com/mcbridgeee/is373-portfolio/pull/10), closes [#9](https://github.com/mcbridgeee/is373-portfolio/issues/9)). The Throughline case study covers the problem, what I built, the search and pipeline decisions, what the checks and Ann's review found, its limits and my part. Because the team app isn't built yet (its Build is due Dec 11), the team case study is labeled in progress and names my part so far and the slice I own. The Throughline card now links to the public [sample answer](https://rag.bmctiernan.com/demo) so a reader can see the app without an account, and CI now validates and link-checks every page instead of only the home page.
+- **Checked (Dec 1):** on the live site, all three pages load, and every local link and the résumé return 200. The outside links to my app, code and records respond. LinkedIn refuses scripted requests, so I only confirmed that its link is present. Pressing Tab moves through every link on each page in order, starting at "skip to content," with a visible 3 px outline each time. At 375 px wide none of the three pages scrolls sideways (all observed hosted). The Lighthouse 12.8.2 mobile accessibility score is 100 on all three pages (observed locally, from the same files), and HTML validation and the link check pass (observed in CI on PR #10).
+- **Next (Improve, Dec 10):** a classmate names my target role from the home page and finds one skill plus the work that proves it; I fix what they struggle with and they try again. The team case study gets updated after the Dec 11 team build.
+
 ### Build (Nov 23)
 
 - **Changed:** built and hosted the portfolio foundation at [mcbridgeee.github.io/is373-portfolio](https://mcbridgeee.github.io/is373-portfolio/) ([repository](https://github.com/mcbridgeee/is373-portfolio)). It has my introduction and direction (UX research for AI products), navigation, Throughline and the group project labeled "in progress," my four existing research projects linking to their full case studies, and my résumé, LinkedIn, GitHub and email. I kept Layout B and hosted it as a static page on GitHub Pages instead of my DigitalOcean server; the reasons are under [hosting and style decisions](#hosting-and-style-decisions).
@@ -163,10 +169,11 @@ Same content, two treatments. Wireframes only; I do not build two sites.
 | Peer can name my target role from the homepage without help | Says "UX research on AI products" within about 30 seconds | planned (Dec 10) |
 | Peer can find evidence of one skill | Opens a case study that shows a research method and its result | planned (Dec 10) |
 | Peer can open a featured project | Reaches the RAG case study from the homepage in one or two clicks | planned (Dec 10) |
-| Keyboard navigation reaches every link | Tab reaches every link and button in order, with a visible focus outline | observed locally, Nov 23; observed hosted, Nov 29 |
-| Readable at phone width | No sideways scrolling and readable text at 375 px wide | observed locally, Nov 23; observed hosted, Nov 29 |
+| Keyboard navigation reaches every link | Tab reaches every link and button in order, with a visible focus outline | observed locally, Nov 23; observed hosted, Nov 29 and Dec 1 (all three pages) |
+| Readable at phone width | No sideways scrolling and readable text at 375 px wide | observed locally, Nov 23; observed hosted, Nov 29 and Dec 1 (all three pages) |
 | Text contrast | At least 4.5:1 for all text | observed locally, Nov 23 (lowest 8:1) |
-| HTML and links | Valid HTML; every local link, image and anchor exists | observed in CI, Nov 23 and Nov 29 |
+| HTML and links | Valid HTML; every local link, image and anchor exists | observed in CI, Nov 23, Nov 29 and Dec 1 (every page) |
+| Lighthouse accessibility (mobile) | A high score that stays high after changes | 100 on all three pages, observed locally Dec 1 (Lighthouse 12.8.2); rerun at Improve (planned) |
 | Live site and links load | Page, résumé, images and outside links respond | observed hosted, Nov 23 and Nov 29 |
 
 ### Check and measurement plan
@@ -174,10 +181,11 @@ Same content, two treatments. Wireframes only; I do not build two sites.
 - **Phone:** before Checked Release, open the live site on my phone and in Chrome DevTools at 375 px, and confirm there's no sideways scrolling and every link is easy to tap (375 px observed locally Nov 23 and hosted Nov 29; real phone planned).
 - **Keyboard:** Tab through the whole page and confirm every link is reached in order with a visible focus outline (observed hosted, Nov 29); a peer repeats this at Improve (planned).
 - **Private data:** the site has no forms, accounts, cookies or analytics, so it collects nothing from visitors. It shows only contact details I already share publicly, and the Fiserv case study includes only what I'm allowed to share (built).
-- **One measure:** the Lighthouse accessibility score for the mobile view of the live page, run in Chrome DevTools at Checked Release and again after the peer test at Improve, so I can see whether my changes kept it high (planned).
+- **One measure:** the Lighthouse accessibility score for the mobile view of each page, run at Checked Release and again after the peer test at Improve, so I can see whether my changes kept it high (100 on all three pages, observed locally Dec 1; Improve rerun planned).
 
 ## Help received
 
 - AI: Claude helped me find and verify current postings, summarize their responsibilities, draft the comparison wording and draw the layout wireframes. I checked the postings myself and made the direction, reader and layout decisions.
 - AI (Build): Claude helped me build the page and set up CI and GitHub Pages hosting. The content comes from my existing portfolio and this research, and I chose the direction, the style and the featured projects.
+- AI (Checked Release): Claude drafted both case studies from my research records, in my writing style, and ran the link, keyboard, phone-width and Lighthouse checks with me. Every fact in them comes from my own records and checks.
 - People: Dhruvi reviewed my portfolio plan ([#1](https://github.com/mcbridgeee/is373-individual-planning/issues/1)); a peer test of the live site is planned for Improve.
